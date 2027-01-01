@@ -1,0 +1,20 @@
+'use client';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
+import { CALL } from '@/lib/data';
+const links = [['/', 'Home'], ['/about/', 'About'], ['/services/', 'Services'], ['/gallery/', 'Gallery'], ['/faq/', 'FAQ'], ['/contact/', 'Contact']];
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const path = usePathname();
+  return (
+    <header>
+      <Link href="/" className="logo">Bright<b>Coat</b></Link>
+      <button className="menu" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
+      <nav className={open ? 'open' : ''}>
+        {links.map(([h, t]) => <Link key={h} href={h} onClick={() => setOpen(false)} aria-current={path === h ? 'page' : undefined}>{t}</Link>)}
+      </nav>
+      <a className="btn call" href={CALL}>Call us</a>
+    </header>
+  );
+}
