@@ -50,3 +50,21 @@ dialog{margin:auto;border:8px solid #fff;padding:0;width:min(90vw,700px)}dialog 
 ul{padding-left:1.2rem;margin-bottom:1.5rem}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem}
 @media(max-width:900px){.menu{display:block}.call{display:none}nav{display:none}nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#fff;padding:1rem 5vw}}
+
+/* Upgrade: logo, transitions, stats, reviews, story */
+.brand{height:62px;width:auto}
+footer .brand{height:90px;background:#fff;padding:.4rem;margin-bottom:.8rem}
+.wipe{position:fixed;inset:0;z-index:20;pointer-events:none;background:var(--yellow);border-bottom:18vh solid var(--navy);transform:scaleY(0);transform-origin:top;animation:wipe .8s cubic-bezier(.7,0,.2,1)}
+@keyframes wipe{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+.hero h1,.hero p,.hero .btn,.banner h1,.banner p{animation:rise .8s .35s both}
+.hero p{animation-delay:.5s}.hero .btn{animation-delay:.65s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.frame img,.tile img{transition:transform .6s,filter .3s}
+.frame:hover img,.tile:hover img{transform:scale(1.05)}
+.frame,.tile{overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;background:var(--yellow);text-align:center}
+.stats strong{display:block;font-size:clamp(2.4rem,6vw,4.5rem);line-height:1}
+blockquote{border-left:6px solid var(--yellow);padding:1rem 1.2rem;background:#f5f6fa}
+blockquote span{color:#d99f00}
+.story{background:#f5f6fa}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.brand{height:48px}}
