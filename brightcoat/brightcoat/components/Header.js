@@ -9,7 +9,7 @@ export default function Header() {
   const path = usePathname();
   return (
     <header>
-      <Link href="/" className="logo">Bright<b>Coat</b></Link>
+      <Link href="/" className="logo"><img className="brand" src="/logo.png" alt="BrightCoat home" /></Link>
       <button className="menu" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
       <nav className={open ? 'open' : ''}>
         {links.map(([h, t]) => <Link key={h} href={h} onClick={() => setOpen(false)} aria-current={path === h ? 'page' : undefined}>{t}</Link>)}
