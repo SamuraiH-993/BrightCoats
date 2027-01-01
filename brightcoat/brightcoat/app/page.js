@@ -2,6 +2,7 @@ import Link from 'next/link';
 import ServiceGrid from '@/components/ServiceGrid';
 import ColourWall from '@/components/ColourWall';
 import Steps from '@/components/Steps';
+import Extras from '@/components/Extras';
 import { WA } from '@/lib/data';
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
       <section><h2>What we do</h2><ServiceGrid /></section>
       <ColourWall />
       <Steps />
+      <Extras />
     </>
   );
 }
