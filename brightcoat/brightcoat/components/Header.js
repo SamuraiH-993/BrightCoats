@@ -12,7 +12,7 @@ export default function Header() {
     <header>
       <i className="progress" aria-hidden="true" />
       <Link href="/" className="logo"><Logo /></Link>
-      <button className="menu" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
+      <button className="menu" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}><i /><i /><i /></button>
       <nav className={open ? 'open' : ''}>
         {links.map(([h, t]) => <Link key={h} href={h} onClick={() => setOpen(false)} aria-current={path === h ? 'page' : undefined}>{t}</Link>)}
       </nav>
