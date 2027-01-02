@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Banner from '@/components/Banner';
-import { services } from '@/lib/data';
+import { services, details, ask } from '@/lib/data';
 const find = async (params) => { const { slug } = await params; return services.find((s) => s.slug === slug); };
 export const dynamicParams = false;
 export const generateStaticParams = () => services.map(({ slug }) => ({ slug }));
@@ -12,7 +12,7 @@ export default async function Service({ params }) {
       <Banner title={s.name} text={s.text} />
       <section className="split">
         <img className="swap" src={`/${s.img}.jpg`} alt={s.name} />
-        <div><h2>What can be included</h2><ul>{s.includes.map((i) => <li key={i}>{i}</li>)}</ul><Link className="btn" href="/contact/">Get a quote</Link></div>
+        <div><h2>About this service</h2><p>{details[s.slug]}</p><h3>What can be included</h3><ul>{s.includes.map((i) => <li key={i}>{i}</li>)}</ul><a className="btn" href={ask(s.name)} target="_blank" rel="noopener noreferrer">Ask for price</a><Link className="btn ghost" href="/pricing/">All services</Link></div>
       </section>
     </>
   );
