@@ -1,3 +1,4 @@
+import { art } from '@/lib/art';
 import Link from 'next/link';
 import { services } from '@/lib/data';
 export default function ServiceGrid() {
@@ -5,7 +6,7 @@ export default function ServiceGrid() {
     <div className="grid">
       {services.map((s) => (
         <Link key={s.slug} href={`/services/${s.slug}/`} className="tile">
-          <img src={`/${s.img}.jpg`} alt={s.name} />
+          <img src={art[s.img]} alt={s.name} />
           <h3>{s.name}</h3><p>{s.text}</p>
         </Link>
       ))}
