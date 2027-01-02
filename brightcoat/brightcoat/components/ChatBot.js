@@ -21,12 +21,15 @@ export default function ChatBot() {
   const [open, setOpen] = useState(false);
   const [log, setLog] = useState([{ text: 'Hello, I am the BrightCoat virtual assistant. Ask me about our services, prices, location or opening hours.' }]);
   const [q, setQ] = useState('');
+  const [typing, setTyping] = useState(false);
   const end = useRef(null);
-  useEffect(() => { end.current?.scrollIntoView({ block: 'nearest' }); }, [log, open]);
+  useEffect(() => { end.current?.scrollIntoView({ block: 'nearest' }); }, [log, open, typing]);
   const send = (text) => {
-    if (!text.trim()) return;
+    if (!text.trim() || typing) return;
     const [reply, link] = answer(text);
-    setLog((l) => [...l, { text, me: true }, { text: reply, link }]);
+    setLog((l) => [...l, { text, me: true }]);
+    setTyping(true);
+    setTimeout(() => { setLog((l) => [...l, { text: reply, link }]); setTyping(false); }, 900);
     setQ('');
   };
   return (
@@ -36,6 +39,7 @@ export default function ChatBot() {
           <div className="top"><b>BrightCoat assistant</b><a href={CALL}>Call us</a></div>
           <div className="log" aria-live="polite">
             {log.map((m, i) => <p key={i} className={m.me ? 'me' : ''}>{m.text}{m.link && <a href={m.link} target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a>}</p>)}
+            {typing && <p className="dotsin" aria-label="Typing"><i /><i /><i /></p>}
             <div ref={end} />
           </div>
           <div className="chips">{['Services', 'Prices', 'Location', 'Opening hours'].map((c) => <button key={c} onClick={() => send(c)}>{c}</button>)}</div>
@@ -45,7 +49,7 @@ export default function ChatBot() {
           </div>
         </div>
       )}
-      <button className="toggle" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Close chat' : 'Chat with us'}</button>
+      <button className="toggle" aria-expanded={open} onClick={() => setOpen(!open)}><span className="face" aria-hidden="true"><i /><i /></span>{open ? 'Close chat' : 'Chat with us'}</button>
     </div>
   );
 }
