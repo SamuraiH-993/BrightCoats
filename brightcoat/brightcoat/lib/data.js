@@ -1,16 +1,22 @@
 export const CALL = 'tel:+256788944815';
 export const WA = 'https://wa.me/256788944815';
 export const services = [
-  { slug: 'painting', name: 'Painting', img: 'roller', text: 'Interior and exterior painting with clean edges and an even coat.',
+  { slug: 'painting', name: 'Painting', img: 'painting', text: 'Interior and exterior painting with clean edges and an even coat.',
     includes: ['Surface cleaning and filling', 'Primer where needed', 'Interior walls and ceilings', 'Exterior walls'] },
   { slug: 'gypsum-ceilings', name: 'Gypsum ceilings', img: 'ceiling', text: 'Layered ceiling designs with room for warm hidden lighting.',
     includes: ['Flat and layered ceilings', 'Cove light channels', 'Spotlight openings', 'Joint finishing and painting'] },
-  { slug: 'decorative-finishes', name: 'Decorative finishes', img: 'room', text: 'Feature walls, colour blocks and textures that give a room character.',
+  { slug: 'decorative-finishes', name: 'Decorative finishes', img: 'finishes', text: 'Feature walls, colour blocks and textures that give a room character.',
     includes: ['Feature walls', 'Geometric designs', 'Textured coatings', 'Colour matching'] },
-  { slug: 'wall-panels', name: 'Wall panels', img: 'lounge', text: 'Fluted and marble-look panels for TV walls, receptions and bedrooms.',
+  { slug: 'wall-panels', name: 'Wall panels', img: 'panels', text: 'Fluted and marble-look panels for TV walls, receptions and bedrooms.',
     includes: ['TV walls', 'Fluted panels', 'Marble-look panels', 'Backlighting preparation'] },
-  { slug: 'interior-design', name: 'Interior design', img: 'house', text: 'Colour, lighting and layout planned together so the space feels complete.',
+  { slug: 'interior-design', name: 'Interior design', img: 'interior', text: 'Colour, lighting and layout planned together so the space feels complete.',
     includes: ['Colour schemes', 'Lighting plan', 'Furniture layout', 'Material choices'] },
+  { slug: 'exterior-painting', name: 'Exterior painting', img: 'exterior', text: 'Fresh, protective colour for houses, boundary walls and gates.',
+    includes: ['Surface washing', 'Crack filling', 'Weather-resistant paint', 'Walls and trim'] },
+  { slug: 'wallpaper', name: 'Wallpaper installation', img: 'wallpaper', text: 'Patterned and textured wallpaper, hung neatly and evenly.',
+    includes: ['Wall preparation', 'Pattern matching', 'Feature walls', 'Neat trimming'] },
+  { slug: 'commercial', name: 'Office and shop interiors', img: 'commercial', text: 'Smart, welcoming finishes for offices, shops and receptions.',
+    includes: ['Reception walls', 'Brand colours', 'Ceilings and lighting', 'Partition finishing'] },
 ];
 export const steps = [
   ['Tell us about the job', 'Call or send photos on WhatsApp.'],
@@ -27,6 +33,9 @@ export const faqs = [
 
 export const ask = (topic) => `${WA}?text=${encodeURIComponent(`Hello BrightCoat, I would like to ask for the price of ${topic}.`)}`;
 export const details = {
+  'exterior-painting': 'Fresh, protective colour for houses, boundary walls and gates. We agree the colours, materials and timing with you before work begins.',
+  'wallpaper': 'Patterned and textured wallpaper, hung neatly and evenly. We agree the colours, materials and timing with you before work begins.',
+  'commercial': 'Smart, welcoming finishes for offices, shops and receptions. We agree the colours, materials and timing with you before work begins.',
   painting: 'A lasting paint job starts before the first coat. We clean the surface, fill cracks and apply primer where needed, then paint with care around frames, switches and edges. Tell us about any damp patches so they can be checked first.',
   'gypsum-ceilings': 'A gypsum ceiling can hide wiring, frame your lighting and make a room feel finished. We discuss the room height, the design and the light positions with you before work begins.',
   'decorative-finishes': 'A feature wall gives a room a focal point without repainting everything. Choose bold geometric shapes, colour blocks or texture, and we will help you match them to your furniture and floor.',
