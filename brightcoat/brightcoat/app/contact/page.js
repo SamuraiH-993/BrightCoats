@@ -8,7 +8,7 @@ export default function Contact() {
       <Banner title="Get a quote" text="Tell us about your job." />
       <section className="split">
         <QuoteForm />
-        <div><h2>Talk to us</h2><p>Call <a href={CALL}>0788 944 815</a></p><p>WhatsApp <a href={WA}>0745 142 964</a></p></div>
+        <div><h2>Talk to us</h2><p>Call <a href={CALL}>0788 944 815</a></p><p>WhatsApp <a href={WA}>0788 944 815</a></p></div>
       </section>
     </>
   );
