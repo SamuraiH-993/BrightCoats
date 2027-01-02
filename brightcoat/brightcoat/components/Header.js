@@ -10,6 +10,7 @@ export default function Header() {
   const path = usePathname();
   return (
     <header>
+      <i className="progress" aria-hidden="true" />
       <Link href="/" className="logo"><Logo /></Link>
       <button className="menu" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
       <nav className={open ? 'open' : ''}>
