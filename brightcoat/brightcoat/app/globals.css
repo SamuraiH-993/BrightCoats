@@ -85,3 +85,28 @@ body{overflow-wrap:break-word}.grid>*,.split>*,.hero>*{min-width:0}
 .log p.me{background:#fff1b8;margin:0 0 .5rem 2rem}.log a{display:block;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 .8rem}.chips button{border:1px solid var(--navy);background:#fff;color:inherit;border-radius:99px;padding:.3rem .7rem;font:inherit;cursor:pointer}
 .ask{display:flex;gap:.5rem;padding:.8rem}.ask input{min-width:0}.ask .btn{margin:0}
+
+/* Fresh motion layer */
+.grid:has(>.tile),.grid:has(>.card){grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{border-radius:18px;background:#f5f6fa;transition:transform .35s,box-shadow .35s}.tile h3,.tile p{padding:0 1rem}.tile h3{margin:.8rem 0 .3rem}.tile p{padding-bottom:1rem}
+.tile:hover,.card:hover,.ways a:hover{transform:translateY(-10px) rotate(-.6deg);box-shadow:0 18px 30px #171a3a33}
+.card{border-radius:18px;transition:transform .35s,box-shadow .35s}
+@supports (animation-timeline:view()){.grid>*,.arts img{animation:slide both ease-out;animation-timeline:view();animation-range:entry 0% entry 70%}.grid>:nth-child(even),.arts img:nth-child(2){animation-name:slide2}h2{animation:rise both;animation-timeline:view();animation-range:entry}}
+@keyframes slide{from{opacity:0;translate:-60px 30px}}@keyframes slide2{from{opacity:0;translate:60px 30px}}
+.btn{position:relative;overflow:hidden;border-radius:99px}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#0000 35%,#fffc 50%,#0000 65%);translate:-100%;animation:shine 3s infinite}@keyframes shine{60%,100%{translate:100%}}
+.frame,.floaty,.arts img{border-radius:24px}.frame,.floaty{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{translate:0 -14px}}
+.arts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}.arts img,.floaty{width:100%}
+section.ticker{padding:1rem 0;overflow:hidden;background:var(--yellow);font-weight:800;font-size:1.5rem;white-space:nowrap}.ticker div{width:max-content;animation:run 30s linear infinite}@keyframes run{to{translate:-50%}}
+.foot{display:block;padding:0 0 6rem;background:linear-gradient(160deg,#171a3a,#27307a)}
+.cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:2.5rem 5vw;background:var(--yellow);color:var(--navy)}.cta h2{margin:0}.cta .btn{background:var(--navy);border-color:var(--navy);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;padding:3rem 5vw}.cols a{display:block;width:fit-content;text-decoration:none;padding:.2rem 0;transition:translate .25s,color .25s}.cols a:hover{translate:8px;color:var(--yellow)}.cols h3{color:var(--yellow)}
+.end{border-top:1px solid #fff3;padding:1rem 5vw;font-size:.9rem}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}.ways a{display:block;padding:2rem;border-radius:20px;text-decoration:none;background:var(--navy);color:#fff;transition:transform .35s,box-shadow .35s;animation:rise .7s both}.ways a:nth-child(2){background:#137a3c;animation-delay:.15s}.ways a:nth-child(3){background:var(--yellow);color:var(--navy);animation-delay:.3s}
+.formbox{background:#f5f6fa;padding:2rem;border-radius:24px}input,select,textarea{border-radius:10px;transition:border-color .3s,box-shadow .3s}input:focus,select:focus,textarea:focus{border-color:var(--yellow);box-shadow:0 0 0 4px #f7c21255}
+.toggle{display:flex;align-items:center;gap:.6rem;animation:hop 3s infinite}@keyframes hop{8%{translate:0 -12px}16%{translate:0}}
+.face{display:flex;gap:4px;padding:8px 6px;background:var(--yellow);border-radius:50%}.face i{width:6px;height:9px;border-radius:9px;background:var(--navy);animation:blink 3s infinite}@keyframes blink{95%{scale:1 .1}}
+.panel{animation:pop .45s cubic-bezier(.2,1.5,.4,1) both;transform-origin:bottom right}@keyframes pop{from{opacity:0;scale:.5}}.log p{animation:rise .35s both}
+.dotsin{width:fit-content}.dotsin i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--navy);animation:bob .7s infinite}.dotsin i:nth-child(2){animation-delay:.15s}.dotsin i:nth-child(3){animation-delay:.3s}
+@media(max-width:1000px){.grid:has(>.tile),.grid:has(>.card){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid:has(>.tile),.grid:has(>.card),.arts,.ways{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
