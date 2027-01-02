@@ -1,5 +1,5 @@
 export const CALL = 'tel:+256788944815';
-export const WA = 'https://wa.me/256745142964';
+export const WA = 'https://wa.me/256788944815';
 export const services = [
   { slug: 'painting', name: 'Painting', img: 'roller', text: 'Interior and exterior painting with clean edges and an even coat.',
     includes: ['Surface cleaning and filling', 'Primer where needed', 'Interior walls and ceilings', 'Exterior walls'] },
@@ -24,3 +24,12 @@ export const faqs = [
   ['Can you help me choose colours?', 'Yes. Ask for samples on your own wall, because light changes how a colour looks.'],
   ['How should I prepare?', 'Move small items away and tell us about any damp or cracked walls.'],
 ];
+
+export const ask = (topic) => `${WA}?text=${encodeURIComponent(`Hello BrightCoat, I would like to ask for the price of ${topic}.`)}`;
+export const details = {
+  painting: 'A lasting paint job starts before the first coat. We clean the surface, fill cracks and apply primer where needed, then paint with care around frames, switches and edges. Tell us about any damp patches so they can be checked first.',
+  'gypsum-ceilings': 'A gypsum ceiling can hide wiring, frame your lighting and make a room feel finished. We discuss the room height, the design and the light positions with you before work begins.',
+  'decorative-finishes': 'A feature wall gives a room a focal point without repainting everything. Choose bold geometric shapes, colour blocks or texture, and we will help you match them to your furniture and floor.',
+  'wall-panels': 'Fluted and marble-look panels add depth to TV walls, receptions and bedrooms. Planning cables and backlighting early keeps the finished wall neat.',
+  'interior-design': 'We consider colour, lighting, furniture and materials together, so each choice supports the others. This works for a single room, a whole home or a business space.',
+};
