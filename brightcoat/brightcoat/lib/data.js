@@ -25,10 +25,13 @@ export const steps = [
   ['Work and handover', 'We do the work, tidy up and walk through it with you.'],
 ];
 export const faqs = [
+  ['Do you paint both homes and businesses?', 'Please message us with the type of building and what you need, and we will confirm how we can help.'],
   ['How do I get a price?', 'Send the form, call or WhatsApp us with the location, the rooms and a few photos.'],
   ['What affects the cost?', 'Area, surface condition, materials and the level of detail in the design.'],
   ['Can you help me choose colours?', 'Yes. Ask for samples on your own wall, because light changes how a colour looks.'],
   ['How should I prepare?', 'Move small items away and tell us about any damp or cracked walls.'],
+  ['How long will the job take?', 'It depends on the size, surfaces and design. Ask for a time estimate when we discuss your quote.'],
+  ['What should I send on WhatsApp?', 'Your location, photos of the space, rough measurements and any designs you like.'],
 ];
 
 export const ask = (topic) => `${WA}?text=${encodeURIComponent(`Hello BrightCoat, I would like to ask for the price of ${topic}.`)}`;
