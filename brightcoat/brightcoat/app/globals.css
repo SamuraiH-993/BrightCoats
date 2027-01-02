@@ -110,3 +110,36 @@ section.ticker{padding:1rem 0;overflow:hidden;background:var(--yellow);font-weig
 @media(max-width:1000px){.grid:has(>.tile),.grid:has(>.card){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.grid:has(>.tile),.grid:has(>.card),.arts,.ways{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
+
+/* Alignment and finishing touches */
+.mid{text-align:center}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:2rem 1.2rem;background:#fff;border:1px solid #dde;border-top:6px solid var(--yellow);border-radius:20px;transition:transform .35s,box-shadow .35s;animation:rise .7s both}
+.step:nth-child(2){animation-delay:.12s}.step:nth-child(3){animation-delay:.24s}.step:nth-child(4){animation-delay:.36s}
+.step:hover{transform:translateY(-10px);box-shadow:0 18px 30px #171a3a26}
+.step b{display:grid;place-items:center;width:64px;height:64px;margin-bottom:1rem;border-radius:50%;background:var(--navy);color:var(--yellow);font-size:1.6rem;transition:rotate .6s}.step:hover b{rotate:360deg}
+.tint{background:#f5f6fa}
+ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+.banner{text-align:center}
+details[open] p{animation:rise .35s both}
+@supports (animation-timeline:scroll()){body::after{content:"";position:fixed;top:0;left:0;z-index:30;width:100%;height:5px;background:#e0603f;transform-origin:left;animation:progress linear;animation-timeline:scroll()}}
+@keyframes progress{from{scale:0 1}}
+@media(max-width:1000px){.four,ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.four,ol{grid-template-columns:1fr}}
+
+/* Journey, before and after, progress bar */
+.journey{display:grid;gap:3rem;max-width:1000px;margin:auto}
+.journey article{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.journey img{width:100%;border-radius:24px;box-shadow:0 16px 32px #171a3a26;transition:scale .4s}.journey img:hover{scale:1.04}
+.journey article:nth-child(even) img{order:2}
+.journey span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--yellow);font-weight:800;margin-bottom:.8rem}
+@supports (animation-timeline:view()){.journey img,.journey article>div{animation:slide both;animation-timeline:view();animation-range:entry}.journey article:nth-child(odd)>div,.journey article:nth-child(even) img{animation-name:slide2}
+.progress{position:absolute;left:0;bottom:-4px;width:100%;height:4px;background:#e0603f;transform-origin:left;animation:roll linear;animation-timeline:scroll()}}
+.compare{position:relative;max-width:800px;margin:1.5rem auto 0;border-radius:24px;overflow:hidden}.compare img{display:block;width:100%}
+.compare img+img{position:absolute;inset:0}.compare i{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--yellow)}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.compare:focus-within{outline:3px solid #3b82f6}
+section.cta{padding:3rem 5vw}
+details{background:#f5f6fa;border-radius:14px;padding:1rem 1.2rem;margin-bottom:.8rem;border:0}details[open] p{animation:rise .4s both}
+nav.open a{animation:slide .35s both}
+.lost{text-align:center}.lost img{width:min(420px,100%);margin:0 auto 1.5rem;border-radius:24px}
+@media(max-width:700px){.journey article{grid-template-columns:1fr}.journey article:nth-child(even) img{order:0}}
