@@ -10,7 +10,7 @@ const answer = (q) => {
   if (s) return [`${s.text} It can include: ${s.includes.join(', ')}.`, ask(s.name)];
   if (/where|location|address/.test(t)) return [`You can find us at ${address}.`];
   if (/hour|open|time/.test(t)) return [hours.map((h) => h.join(': ')).join('. ')];
-  if (/colou?r/.test(t)) return [faqs[2][1]];
+  if (/colou?r/.test(t)) return [faqs.find((f) => f[0].includes('colours'))[1]];
   if (/service/.test(t)) return [`We offer: ${services.map((x) => x.name).join(', ')}.`];
   if (/call|phone|contact|number/.test(t)) return ['Call or WhatsApp us on 0788 944 815.', WA];
   if (/^(hi|hello|hey)\b/.test(t)) return ['Hello. How can I help with your space?'];
